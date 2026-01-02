@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.uber.ubermanagement.controller.UserDashboardController"
+            styleClass="dashboard-root">
+    
+    <!-- Left Sidebar -->
+    <left>
+        <VBox styleClass="sidebar" spacing="0" prefWidth="250">
+            <!-- Profile Section -->
+            <VBox alignment="CENTER" spacing="10" styleClass="profile-section">
+                <Label text="👤" styleClass="profile-icon" />
+                <Label fx:id="userNameLabel" text="User Name" styleClass="profile-name" />
+                <Label fx:id="userEmailLabel" text="user@email.com" styleClass="profile-email" />
+            </VBox>
+            
+            <!-- Navigation Menu -->
+            <VBox spacing="0" styleClass="nav-menu" VBox.vgrow="ALWAYS">
+                <Button fx:id="dashboardBtn" text="📊 Dashboard" styleClass="nav-btn" 
+                        onAction="#showDashboard" maxWidth="Infinity" />
+                <Button fx:id="historyBtn" text="📜 Ride History" styleClass="nav-btn" 
+                        onAction="#showHistory" maxWidth="Infinity" />
+                <Button fx:id="profileBtn" text="👤 Profile" styleClass="nav-btn" 
+                        onAction="#showProfile" maxWidth="Infinity" />
+            </VBox>
+            
+            <!-- Timestamp & Logout -->
+            <VBox spacing="10" styleClass="bottom-section">
+                <Label fx:id="timestampLabel" text="2025-01-08 09:04:55" styleClass="timestamp-small" />
+                <Button text="🚪 Logout" styleClass="logout-btn" onAction="#handleLogout" maxWidth="Infinity" />
+            </VBox>
+        </VBox>
+    </left>
+    
+    <!-- Main Content Area -->
+    <center>
+        <AnchorPane>
+            <StackPane AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+            <!-- Dashboard Panel -->
+            <VBox fx:id="dashboardPanel" styleClass="main-content" spacing="20">
+                <!-- Header -->
+                <HBox alignment="CENTER_LEFT" spacing="20" styleClass="header">
+                    <Label text="Book a Ride" styleClass="page-title" />
+                    <Region HBox.hgrow="ALWAYS" />
+
+                </HBox>
+                
+                <!-- Book Ride Form -->
+                <VBox spacing="20" styleClass="book-form">
+                    <HBox spacing="20">
+                        <!-- Pickup Location -->
+                        <VBox spacing="8" HBox.hgrow="ALWAYS">
+                            <Label text="Pickup Location" styleClass="form-label" />
+                            <TextField fx:id="pickupField" promptText="Enter pickup location" 
+                                     styleClass="custom-field" />
+                        </VBox>
+                        
+                        <!-- Dropoff Location -->
+                        <VBox spacing="8" HBox.hgrow="ALWAYS">
+                            <Label text="Dropoff Location" styleClass="form-label" />
+                            <TextField fx:id="dropoffField" promptText="Enter dropoff location" 
+                                     styleClass="custom-field" />
+                        </VBox>
+                    </HBox>
+                    
+                    <HBox spacing="20">
+                        <!-- Date Picker -->
+                        <VBox spacing="8" HBox.hgrow="ALWAYS">
+                            <Label text="Date" styleClass="form-label" />
+                            <DatePicker fx:id="datePicker" promptText="Select date" 
+                                      styleClass="custom-date-picker" maxWidth="Infinity" />
+                        </VBox>
+                        
+                        <!-- Time Selection -->
+                        <VBox spacing="8" HBox.hgrow="ALWAYS">
+                            <Label text="Time" styleClass="form-label" />
+                            <ComboBox fx:id="timeCombo" promptText="Select time" 
+                                    styleClass="custom-combo" maxWidth="Infinity" />
+                        </VBox>
+                        
+                        <!-- Fare -->
+                        <VBox spacing="8" HBox.hgrow="ALWAYS">
+                            <Label text="Fare (৳)" styleClass="form-label" />
+                            <TextField fx:id="fareField" promptText="Enter fare amount" 
+                                     styleClass="custom-field" />
+                        </VBox>
+                    </HBox>
+                    
+                    <!-- Book Button -->
+                    <Button text="Book Now" onAction="#handleBookRide" 
+                           styleClass="book-btn" maxWidth="300" />
+                </VBox>
+                
+                <!-- Recent Rides Section -->
+                <VBox spacing="15" VBox.vgrow="ALWAYS">
+                    <Label text="Recent Rides" styleClass="section-title" />
+                    
+                    <TableView fx:id="ridesTable" styleClass="data-table" VBox.vgrow="ALWAYS">
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+                        <columns>
+                            <TableColumn fx:id="dateColumn" text="Date" prefWidth="130" />
+                            <TableColumn fx:id="pickupColumn" text="Pickup" prefWidth="120" />
+                            <TableColumn fx:id="dropoffColumn" text="Dropoff" prefWidth="120" />
+                            <TableColumn fx:id="fareColumn" text="Fare" prefWidth="80" />
+                            <TableColumn fx:id="statusColumn" text="Status" prefWidth="100" />
+                            <TableColumn fx:id="driverColumn" text="Driver" prefWidth="100" />
+                            <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="120" />
+                        </columns>
+                    </TableView>
+                </VBox>
+            </VBox>
+            
+            <!-- History Panel -->
+            <VBox fx:id="historyPanel" styleClass="main-content" spacing="20" visible="false">
+                <!-- Header -->
+                <HBox alignment="CENTER_LEFT" spacing="20" styleClass="header">
+                    <Label text="Ride History" styleClass="page-title" />
+                    <Region HBox.hgrow="ALWAYS" />
+
+                </HBox>
+                
+                <!-- All Rides Table -->
+                <VBox spacing="15" VBox.vgrow="ALWAYS">
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <Label text="All Your Rides" styleClass="section-title" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <ComboBox fx:id="historyFilterCombo" promptText="Filter by status" 
+                                styleClass="custom-combo" prefWidth="150" />
+                    </HBox>
+                    
+                    <TableView fx:id="historyTable" styleClass="data-table" VBox.vgrow="ALWAYS">
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+                        <columns>
+                            <TableColumn fx:id="historyDateColumn" text="Date" prefWidth="150" sortable="false" />
+                            <TableColumn fx:id="historyPickupColumn" text="Pickup" prefWidth="180" sortable="false" />
+                            <TableColumn fx:id="historyDropoffColumn" text="Dropoff" prefWidth="180" sortable="false" />
+                            <TableColumn fx:id="historyFareColumn" text="Fare" prefWidth="100" sortable="false" />
+                            <TableColumn fx:id="historyStatusColumn" text="Status" prefWidth="120" sortable="false" />
+                            <TableColumn fx:id="historyDriverColumn" text="Driver" prefWidth="150" sortable="false" />
+                        </columns>
+                    </TableView>
+                </VBox>
+            </VBox>
+            
+            <!-- Profile Panel -->
+            <VBox fx:id="profilePanel" styleClass="main-content" spacing="20" visible="false">
+                <!-- Header -->
+                <HBox alignment="CENTER_LEFT" spacing="20" styleClass="header">
+                    <Label text="My Profile" styleClass="page-title" />
+                    <Region HBox.hgrow="ALWAYS" />
+
+                </HBox>
+                
+                <!-- Profile Content -->
+                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="profile-scroll">
+                    <VBox spacing="30" alignment="TOP_CENTER">
+                        <!-- Profile Icon -->
+                        <Label text="👤" styleClass="profile-icon" />
+                        
+                        <!-- Profile Message -->
+                        <Label fx:id="profileMessageLabel" text="" styleClass="profile-message" />
+                        
+                        <!-- Profile Info -->
+                        <VBox spacing="20" maxWidth="500" alignment="CENTER">
+                            <VBox spacing="8">
+                                <Label text="Name" styleClass="form-label" />
+                                <TextField fx:id="profileNameField" styleClass="custom-field" editable="false" />
+                            </VBox>
+                            
+                            <VBox spacing="8">
+                                <Label text="Email" styleClass="form-label" />
+                                <TextField fx:id="profileEmailField" styleClass="custom-field" editable="false" />
+                            </VBox>
+                            
+                            <VBox spacing="8">
+                                <Label text="Phone" styleClass="form-label" />
+                                <TextField fx:id="profilePhoneField" styleClass="custom-field" editable="false" />
+                            </VBox>
+                            
+                            <VBox spacing="8">
+                                <Label text="New Password (leave blank to keep current)" styleClass="form-label" />
+                                <PasswordField fx:id="profilePasswordField" styleClass="custom-field" 
+                                              promptText="Enter new password" editable="false" />
+                            </VBox>
+                            
+                            <VBox spacing="8">
+                                <Label text="User Type" styleClass="form-label" />
+                                <TextField fx:id="profileTypeField" styleClass="custom-field" editable="false" />
+                            </VBox>
+                            
+                            <VBox spacing="8">
+                                <Label text="Member Since" styleClass="form-label" />
+                                <TextField fx:id="profileMemberSinceField" styleClass="custom-field" editable="false" />
+                            </VBox>
+                            
+                            <!-- Edit/Save Buttons -->
+                            <HBox spacing="15" alignment="CENTER">
+                                <Button fx:id="editProfileBtn" text="✏️ Edit Profile" styleClass="edit-btn" 
+                                        onAction="#handleEditProfile" />
+                                <Button fx:id="saveProfileBtn" text="💾 Save Changes" styleClass="save-btn" 
+                                        onAction="#handleSaveProfile" visible="false" managed="false" />
+                                <Button fx:id="cancelEditBtn" text="❌ Cancel" styleClass="cancel-btn" 
+                                        onAction="#handleCancelEdit" visible="false" managed="false" />
+                            </HBox>
+                            
+                            <!-- Stats -->
+                            <HBox spacing="30" alignment="CENTER" styleClass="stats-hbox">
+                                <VBox spacing="5" alignment="CENTER">
+                                    <Label text="📊" styleClass="stat-icon" />
+                                    <Label fx:id="totalRidesText" text="0" styleClass="stat-number" />
+                                    <Label text="Total Rides" styleClass="stat-label" />
+                                </VBox>
+                                
+                                <VBox spacing="5" alignment="CENTER">
+                                    <Label text="💵" styleClass="stat-icon" />
+                                    <Label fx:id="totalSpentText" text="৳0.00" styleClass="stat-number" />
+                                    <Label text="Total Spent" styleClass="stat-label" />
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                </ScrollPane>
+            </VBox>
+        </StackPane>
+
+        </AnchorPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,2 @@
+INSERT INTO users (name, email, password, user_type, phone, created_at) 
+VALUES ('Pia', 'adminpia@gmail.com', '123456', 'admin', NULL, NOW());
